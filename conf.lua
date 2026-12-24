@@ -1,6 +1,6 @@
 function love.conf(t)
   t.identity = "my-game"       -- save folder name
-  t.window.title = "Cool Game"
+  t.window.title = "Snow Fight"
   t.window.width = 800
   t.window.height = 600
 end

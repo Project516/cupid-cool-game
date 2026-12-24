@@ -20,20 +20,16 @@ local music
 local font, bigFont
 
 local walls = {
-  -- outer border
   { x = 0, y = 0, w = WIDTH, h = 40 },
   { x = 0, y = HEIGHT - 40, w = WIDTH, h = 40 },
   { x = 0, y = 0, w = 40, h = HEIGHT },
   { x = WIDTH - 40, y = 0, w = 40, h = HEIGHT },
-  -- interior walls
-  { x = 120, y = 120, w = 200, h = 40 },
-  { x = 480, y = 120, w = 200, h = 40 },
-  { x = 120, y = 440, w = 200, h = 40 },
-  { x = 480, y = 440, w = 200, h = 40 },
-  { x = 200, y = 240, w = 40, h = 120 },
-  { x = 560, y = 240, w = 40, h = 120 },
-  { x = 100, y = 100, w = 100, h = 100},
-  { x = 500, y = 100, w = 100, h = 100},
+  { x = 160, y = 160, w = 180, h = 40 },
+  { x = 460, y = 160, w = 180, h = 40 },
+  { x = 160, y = 400, w = 180, h = 40 },
+  { x = 460, y = 400, w = 180, h = 40 },
+  { x = 160, y = 200, w = 40, h = 200 },
+  { x = 600, y = 200, w = 40, h = 200 },
 }
 
 local function drawSprite(image, box)
@@ -190,10 +186,14 @@ local function drawCentered(text, y, f)
 end
 
 function love.draw()
-  love.graphics.clear(0.55, 0.5, 0.7)
+  love.graphics.clear(0.92, 0.96, 1.0)
 
-  love.graphics.setColor(0.25, 0.2, 0.35)
+  love.graphics.setColor(0.2667, 0.2667, 0.2667)
   for _, wall in ipairs(walls) do
+    love.graphics.setColor(0.68, 0.78, 0.88)
+    love.graphics.rectangle("fill", wall.x, wall.y + 4, wall.w, wall.h)
+
+    love.graphics.setColor(0.98, 0.99, 1.0)
     love.graphics.rectangle("fill", wall.x, wall.y, wall.w, wall.h)
   end
 
@@ -208,7 +208,9 @@ function love.draw()
   end
 
   love.graphics.setFont(font)
+  love.graphics.setColor(0.15, 0.25, 0.35)
   love.graphics.print("Coins: " .. score, 48, 9)
+  love.graphics.setColor(1, 1, 1)
   for i = 1, hearts do
     drawSprite(images.heart, { x = WIDTH - 8 - 36 * i, y = 4, w = 32, h = 32})
   end
@@ -219,7 +221,7 @@ function love.draw()
     love.graphics.setColor(1, 1, 1)
   end
   if state == "title" then
-    drawCentered("Coin Chase", 190, bigFont)
+    drawCentered("Snow Fight", 190, bigFont)
     drawCentered("Collect the coins, and keep away from the slimes.", 270, font)
     drawCentered("Arrow keys or WASD to move. Press Space to start.", 300, font)
     drawCentered("Best: " .. best, 350, font)
